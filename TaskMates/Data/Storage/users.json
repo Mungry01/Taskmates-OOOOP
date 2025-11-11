@@ -83,5 +83,39 @@
     "endorsedEventIds": [],
     "totalEventsManaged": 0,
     "totalIdeasManaged": 0
+  },
+  {
+    "id": "5370e4e8-9336-4f5d-96aa-0735787c68d7",
+    "username": null,
+    "password": null,
+    "name": null,
+    "email": "Tester@Testing.com",
+    "role": "student",
+    "position": "Computer Science",
+    "dateJoined": "2025-11-11T01:00:25.4986953+08:00",
+    "submittedIdeaIds": [],
+    "submittedEventIds": [],
+    "volunteerHistory": [],
+    "endorsedIdeaIds": [],
+    "endorsedEventIds": [],
+    "totalEventsManaged": 0,
+    "totalIdeasManaged": 0
+  },
+  {
+    "id": "557a1a45-0364-4f0f-bd98-c3a80e204052",
+    "username": "k",
+    "password": "k",
+    "name": "k",
+    "email": "k@k.com",
+    "role": "student",
+    "position": "k",
+    "dateJoined": "2025-11-11T01:04:29.1819424+08:00",
+    "submittedIdeaIds": [],
+    "submittedEventIds": [],
+    "volunteerHistory": [],
+    "endorsedIdeaIds": [],
+    "endorsedEventIds": [],
+    "totalEventsManaged": 0,
+    "totalIdeasManaged": 0
   }
 ]

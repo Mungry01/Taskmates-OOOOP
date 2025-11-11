@@ -166,7 +166,7 @@ namespace TaskMates.Services
         public async Task<UserProfile?> GetUserByUsernameAsync(string username)
         {
             var users = await GetAllUsersAsync();
-            return users.FirstOrDefault(u => u.Username.Equals(username, StringComparison.OrdinalIgnoreCase));
+            return users.FirstOrDefault(u => u != null && !string.IsNullOrEmpty(u.Username) && u.Username.Equals(username, StringComparison.OrdinalIgnoreCase));
         }
 
         public async Task<UserProfile> CreateUserAsync(UserProfile user)

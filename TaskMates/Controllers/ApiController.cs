@@ -36,8 +36,25 @@ namespace TaskMates.Controllers
         [HttpPost("ideas")]
         public async Task<IActionResult> CreateIdea([FromBody] Idea idea)
         {
-            var created = await _dataService.CreateIdeaAsync(idea);
-            return Ok(created);
+            try
+            {
+                if (idea == null)
+                    return BadRequest("Idea data is required");
+
+                var created = await _dataService.CreateIdeaAsync(idea);
+                return Ok(created);
+            }
+            catch (Exception ex)
+            {
+                // Log the full exception for debugging
+                Console.WriteLine($"Error creating idea: {ex.Message}");
+                Console.WriteLine($"Stack trace: {ex.StackTrace}");
+                if (ex.InnerException != null)
+                {
+                    Console.WriteLine($"Inner exception: {ex.InnerException.Message}");
+                }
+                return StatusCode(500, new { error = "Failed to create idea", message = ex.Message, details = ex.InnerException?.Message });
+            }
         }
 
         [HttpPost("ideas/{id}/like")]
@@ -104,8 +121,25 @@ namespace TaskMates.Controllers
         [HttpPost("events")]
         public async Task<IActionResult> CreateEvent([FromBody] Event eventItem)
         {
-            var created = await _dataService.CreateEventAsync(eventItem);
-            return Ok(created);
+            try
+            {
+                if (eventItem == null)
+                    return BadRequest("Event data is required");
+
+                var created = await _dataService.CreateEventAsync(eventItem);
+                return Ok(created);
+            }
+            catch (Exception ex)
+            {
+                // Log the full exception for debugging
+                Console.WriteLine($"Error creating event: {ex.Message}");
+                Console.WriteLine($"Stack trace: {ex.StackTrace}");
+                if (ex.InnerException != null)
+                {
+                    Console.WriteLine($"Inner exception: {ex.InnerException.Message}");
+                }
+                return StatusCode(500, new { error = "Failed to create event", message = ex.Message, details = ex.InnerException?.Message });
+            }
         }
 
         [HttpPost("events/{id}/like")]
@@ -138,8 +172,18 @@ namespace TaskMates.Controllers
         [HttpPost("comments")]
         public async Task<IActionResult> CreateComment([FromBody] Comment comment)
         {
-            var created = await _dataService.CreateCommentAsync(comment);
-            return Ok(created);
+            try
+            {
+                if (comment == null)
+                    return BadRequest("Comment data is required");
+
+                var created = await _dataService.CreateCommentAsync(comment);
+                return Ok(created);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { error = "Failed to create comment", message = ex.Message });
+            }
         }
 
         [HttpGet("comments/{itemId}")]

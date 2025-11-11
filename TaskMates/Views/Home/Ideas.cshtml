@@ -489,17 +489,27 @@
                     });
 
                     if (response.ok) {
+                        const data = await response.json();
                         alert('Idea submitted successfully! 🎉');
                         form.reset();
                         await loadIdeas();
                         // Scroll to top to see the new idea
                         document.querySelector('.ideas-panel').scrollTop = 0;
                     } else {
-                        alert('Failed to submit idea. Please try again.');
+                        const errorText = await response.text();
+                        console.error('Failed to submit idea - Status:', response.status, 'Error:', errorText);
+                        try {
+                            const errorData = JSON.parse(errorText);
+                            console.error('Error details:', errorData);
+                            alert(`Failed to submit idea: ${errorData.message || errorData.error || 'Please check the console for details.'}`);
+                        } catch {
+                            console.error('Raw error response:', errorText);
+                            alert(`Failed to submit idea. Status: ${response.status}. Please check the console for details.`);
+                        }
                     }
                 } catch (error) {
                     console.error('Error submitting idea:', error);
-                    alert('Failed to submit idea. Please try again.');
+                    alert(`Failed to submit idea: ${error.message || 'Please check the console for details.'}`);
                 }
             });
         }
